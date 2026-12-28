@@ -1,0 +1,246 @@
+<div class="page">
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Airport Luggage Tracking System</h1>
+        <p class="subtitle">Track, manage, and update passenger luggage in real time</p>
+      </div>
+      <div class="summary-grid">
+        <div class="stat-card">
+          <span class="stat-value">{{ totalCount() }}</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card transit">
+          <span class="stat-value">{{ inTransitCount() }}</span>
+          <span class="stat-label">In-Transit</span>
+        </div>
+        <div class="stat-card lost">
+          <span class="stat-value">{{ lostCount() }}</span>
+          <span class="stat-label">Lost</span>
+        </div>
+        <div class="stat-card delivered">
+          <span class="stat-value">{{ deliveredCount() }}</span>
+          <span class="stat-label">Delivered</span>
+        </div>
+      </div>
+    </header>
+
+    @if (error()) {
+      <div class="alert alert-error" role="alert">
+        <span>{{ error() }}</span>
+        <button type="button" class="btn-retry" (click)="loadItems()">Reload</button>
+      </div>
+    }
+
+    @if (success()) {
+      <div class="alert alert-success" role="status">
+        <span>{{ success() }}</span>
+      </div>
+    }
+
+    <section class="card">
+      <div class="card-header">
+        <h2>{{ isEditing() ? 'Modify Luggage Details' : 'Add Luggage Details' }}</h2>
+        @if (isEditing()) {
+          <span class="editing-pill">Editing ID #{{ form.luggageId }}</span>
+        }
+      </div>
+
+      <form class="form-grid" (ngSubmit)="submitForm()">
+        <label class="field">
+          <span>Luggage ID</span>
+          <input
+            type="number"
+            name="luggageId"
+            [(ngModel)]="form.luggageId"
+            [readonly]="isEditing()"
+            min="1"
+            placeholder="e.g. 104"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Tag Number (TAG-101)</span>
+          <input
+            type="text"
+            name="tagNumber"
+            [(ngModel)]="form.tagNumber"
+            placeholder="TAG-104"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Passenger Name</span>
+          <input
+            type="text"
+            name="passengerName"
+            [(ngModel)]="form.passengerName"
+            placeholder="Alphabets only"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Flight No (AI/6E/UK/SG-202)</span>
+          <input
+            type="text"
+            name="flightNo"
+            [(ngModel)]="form.flightNo"
+            placeholder="AI-202"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Source Place</span>
+          <select name="sourcePlace" [(ngModel)]="form.sourcePlace">
+            @for (city of cities; track city) {
+              <option [value]="city">{{ city }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Destination</span>
+          <select name="destination" [(ngModel)]="form.destination">
+            @for (city of cities; track city) {
+              <option [value]="city">{{ city }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Weight (kg, max 50)</span>
+          <input
+            type="number"
+            name="weightKg"
+            [(ngModel)]="form.weightKg"
+            min="0.1"
+            max="50"
+            step="0.1"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select name="status" [(ngModel)]="form.status">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="form.email"
+            placeholder="abc@gmail.com"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Added Date</span>
+          <input type="date" name="addedDate" [(ngModel)]="form.addedDate" required />
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            {{ isEditing() ? 'Update Luggage' : 'Add Luggage' }}
+          </button>
+          <button type="button" class="btn btn-ghost" (click)="resetForm()">
+            {{ isEditing() ? 'Cancel Edit' : 'Clear' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="table-toolbar">
+        <h2>Luggage Records ({{ filteredItems().length }})</h2>
+        <div class="toolbar-controls">
+          <input
+            type="search"
+            class="search-input"
+            [ngModel]="searchTerm()"
+            (ngModelChange)="searchTerm.set($event)"
+            placeholder="Search ID, tag, passenger, flight..."
+            aria-label="Search luggage"
+          />
+          <select
+            class="status-select"
+            [ngModel]="statusFilter()"
+            (ngModelChange)="statusFilter.set($event)"
+            aria-label="Filter by status"
+          >
+            <option value="All">All Statuses</option>
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      @if (loading()) {
+        <div class="empty-state">Loading luggage records...</div>
+      } @else if (filteredItems().length === 0) {
+        <div class="empty-state">No luggage records found.</div>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tag</th>
+                <th>Passenger</th>
+                <th>Flight</th>
+                <th>Route</th>
+                <th>Weight</th>
+                <th>Status</th>
+                <th>Email</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of filteredItems(); track item.luggageId) {
+                <tr>
+                  <td><strong>{{ item.luggageId }}</strong></td>
+                  <td><span class="tag-chip">{{ item.tagNumber }}</span></td>
+                  <td>{{ item.passengerName }}</td>
+                  <td>{{ item.flightNo }}</td>
+                  <td>{{ item.sourcePlace }} → {{ item.destination }}</td>
+                  <td>{{ item.weightKg }} kg</td>
+                  <td>
+                    <span class="status-badge" [class]="'status-badge ' + statusClass(item.status)">
+                      {{ item.status }}
+                    </span>
+                  </td>
+                  <td>{{ item.email }}</td>
+                  <td>{{ item.addedDate | date: 'yyyy-MM-dd' }}</td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn-sm" (click)="editItem(item)">Edit</button>
+                      <button
+                        type="button"
+                        class="btn-sm danger"
+                        (click)="deleteItem(item)"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </div>
+</div>

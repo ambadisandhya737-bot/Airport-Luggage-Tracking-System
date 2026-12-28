@@ -1,0 +1,178 @@
+<div class="page">
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>TODO Manager</h1>
+        <p class="subtitle">Organize your day with Angular &amp; .NET Web API</p>
+      </div>
+      <div class="stats">
+        <span class="stat-pill">{{ activeCount() }} active</span>
+        <span class="stat-pill done">{{ completedCount() }} done</span>
+      </div>
+    </header>
+
+    @if (error()) {
+      <div class="alert" role="alert">
+        <span>{{ error() }}</span>
+        <button type="button" class="btn-retry" (click)="loadTodos()">Retry</button>
+      </div>
+    }
+
+    <form class="add-card" (ngSubmit)="addTodo()">
+      <div class="add-row">
+        <input
+          type="text"
+          name="newTitle"
+          [(ngModel)]="newTitle"
+          placeholder="What needs to be done?"
+          required
+          aria-label="Task title"
+          class="input title-input"
+        />
+        <select
+          name="newPriority"
+          [(ngModel)]="newPriority"
+          aria-label="Task priority"
+          class="select"
+        >
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit" class="btn btn-primary" [disabled]="!newTitle.trim()">
+          Add Task
+        </button>
+      </div>
+      <input
+        type="text"
+        name="newDescription"
+        [(ngModel)]="newDescription"
+        placeholder="Optional description..."
+        aria-label="Task description"
+        class="input desc-input"
+      />
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="filter() === 'all'"
+          (click)="setFilter('all')"
+        >
+          All ({{ totalCount() }})
+        </button>
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="filter() === 'active'"
+          (click)="setFilter('active')"
+        >
+          Active ({{ activeCount() }})
+        </button>
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="filter() === 'completed'"
+          (click)="setFilter('completed')"
+        >
+          Completed ({{ completedCount() }})
+        </button>
+      </div>
+
+      @if (completedCount() > 0) {
+        <button type="button" class="btn-link" (click)="clearCompleted()">
+          Clear completed
+        </button>
+      }
+    </div>
+
+    <main class="todo-list">
+      @if (loading()) {
+        <div class="empty-state">Loading tasks...</div>
+      } @else if (filteredTodos().length === 0) {
+        <div class="empty-state">
+          @if (filter() === 'all') {
+            No tasks yet. Add your first task above!
+          } @else {
+            No {{ filter() }} tasks.
+          }
+        </div>
+      } @else {
+        @for (todo of filteredTodos(); track todo.id) {
+          <article class="todo-card" [class.completed]="todo.isCompleted">
+            @if (editingId() === todo.id) {
+              <div class="edit-form">
+                <div class="edit-row">
+                  <input
+                    type="text"
+                    [(ngModel)]="editTitle"
+                    class="input"
+                    aria-label="Edit title"
+                  />
+                  <select [(ngModel)]="editPriority" class="select" aria-label="Edit priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+                <input
+                  type="text"
+                  [(ngModel)]="editDescription"
+                  placeholder="Optional description..."
+                  class="input"
+                  aria-label="Edit description"
+                />
+                <div class="edit-actions">
+                  <button type="button" class="btn btn-primary btn-sm" (click)="saveEdit(todo)">
+                    Save
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" (click)="cancelEdit()">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            } @else {
+              <label class="checkbox-wrap">
+                <input
+                  type="checkbox"
+                  [checked]="todo.isCompleted"
+                  (change)="toggleTodo(todo)"
+                  [attr.aria-label]="'Mark ' + todo.title + ' as complete'"
+                />
+              </label>
+
+              <div class="todo-body">
+                <div class="todo-header">
+                  <h2 class="todo-title">{{ todo.title }}</h2>
+                  <span class="badge" [class]="'badge ' + todo.priority">
+                    {{ todo.priority }}
+                  </span>
+                </div>
+                @if (todo.description) {
+                  <p class="todo-desc">{{ todo.description }}</p>
+                }
+                <span class="todo-date">{{ todo.createdAt | date: 'mediumDate' }}</span>
+              </div>
+
+              <div class="todo-actions">
+                <button type="button" class="btn-icon" (click)="startEdit(todo)" title="Edit task">
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="btn-icon danger"
+                  (click)="deleteTodo(todo.id)"
+                  title="Delete task"
+                >
+                  Delete
+                </button>
+              </div>
+            }
+          </article>
+        }
+      }
+    </main>
+  </div>
+</div>

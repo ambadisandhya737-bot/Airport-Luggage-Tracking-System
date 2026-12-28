@@ -1,0 +1,14 @@
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\bin\Debug\net10.0\AirportLuggageTrakingSystem1.exe
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\bin\Debug\net10.0\AirportLuggageTrakingSystem1.deps.json
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\bin\Debug\net10.0\AirportLuggageTrakingSystem1.runtimeconfig.json
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\bin\Debug\net10.0\AirportLuggageTrakingSystem1.dll
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\bin\Debug\net10.0\AirportLuggageTrakingSystem1.pdb
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\AirportLuggageTrakingSystem1.GeneratedMSBuildEditorConfig.editorconfig
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\AirportLuggageTrakingSystem1.AssemblyInfoInputs.cache
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\AirportLuggageTrakingSystem1.AssemblyInfo.cs
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\AirportLuggageTrakingSystem1.csproj.CoreCompileInputs.cache
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\AirportLuggageTrakingSystem1.dll
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\refint\AirportLuggageTrakingSystem1.dll
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\AirportLuggageTrakingSystem1.pdb
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\AirportLuggageTrakingSystem1.genruntimeconfig.cache
+C:\Github\ambadisandhya\AirportLuggageTrakingSystem1\obj\Debug\net10.0\ref\AirportLuggageTrakingSystem1.dll
