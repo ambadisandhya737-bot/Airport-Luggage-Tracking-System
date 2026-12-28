@@ -1,58 +1,81 @@
-# TODO Project (.NET Web API + Angular)
+# Full-Stack .NET & Angular Projects
 
-A full-stack TODO application built with **ASP.NET Core (.NET 10) Web API** and **Angular 22**.
+This repository contains two full-stack **ASP.NET Core (.NET 10) Web API + Angular 22** projects and a C# console app.
 
 ## Project Structure
 
 ```text
 ambadisandhya/
+├── AirportLuggageTrakingSystem1/   # C# console app (in-memory)
+│   └── Program.cs
 ├── Backend/
-│   └── TodoAPI/               # .NET 10 minimal Web API (port 5200)
-│       ├── Models/TodoItem.cs
-│       ├── Services/TodoStore.cs
-│       ├── Properties/launchSettings.json
-│       └── Program.cs
+│   ├── AirportAPI/                 # .NET 10 Web API (port 5300)
+│   └── TodoAPI/                    # .NET 10 Web API (port 5200)
 └── Frontend/
-    └── todo-angular/          # Angular 22 standalone app (port 4200)
-        └── src/app/
-            ├── models/todo.model.ts
-            ├── services/todo.service.ts
-            ├── app.config.ts
-            ├── app.ts
-            ├── app.html
-            └── app.css
+    ├── airport-angular/            # Angular 22 app (port 4300)
+    └── todo-angular/               # Angular 22 app (port 4200)
 ```
 
-## How to Run
+---
 
-### 1. Start the Backend (`TodoAPI`)
-Open a PowerShell terminal:
+## 1. Airport Luggage Tracking System (Web App)
+
+Track, add, modify, search, filter, and delete passenger luggage with validation for `TAG-101`, flight numbers (`AI/6E/UK/SG-202`), cities, weight (`0–50 kg`), status, email, and date.
+
+### Run Backend (`http://localhost:5300`)
+```powershell
+dotnet run --project Backend\AirportAPI --launch-profile http
+```
+
+### Run Frontend (`http://localhost:4300`)
+```powershell
+npm.cmd --prefix Frontend\airport-angular install
+npm.cmd --prefix Frontend\airport-angular start
+```
+
+Open **http://localhost:4300** in your browser.
+
+### API Endpoints
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/health` | Health check |
+| `GET` | `/api/luggage/meta` | Supported cities and statuses |
+| `GET` | `/api/luggage?status=&search=` | List/filter luggage records |
+| `GET` | `/api/luggage/{id}` | Get a single luggage record |
+| `POST` | `/api/luggage` | Add a luggage record |
+| `PUT` | `/api/luggage/{id}` | Update a luggage record |
+| `DELETE` | `/api/luggage/{id}` | Delete a luggage record |
+
+---
+
+## 2. Airport Luggage Tracking System (Console App)
+
+In-memory C# console version with all validations and starter records pre-loaded (no SQL Server required).
 
 ```powershell
-cd C:\Github\ambadisandhya\Backend\TodoAPI
-dotnet run --launch-profile http
+dotnet run --project AirportLuggageTrakingSystem1
 ```
 
-The API runs at `http://localhost:5200`.
+---
 
-> If port `5200` is already in use, stop the process first:
-> ```powershell
-> Get-NetTCPConnection -LocalPort 5200 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { Stop-Process -Id $_ -Force }
-> ```
+## 3. TODO Project (Web App)
 
-### 2. Start the Frontend (`todo-angular`)
-Open a second PowerShell terminal (use `npm.cmd` if PowerShell script execution is disabled):
+Manage daily tasks with priorities, inline editing, completion toggles, and status filters.
 
+### Run Backend (`http://localhost:5200`)
 ```powershell
-cd C:\Github\ambadisandhya\Frontend\todo-angular
-npm.cmd install
-npm.cmd start
+dotnet run --project Backend\TodoAPI --launch-profile http
 ```
 
-Open `http://localhost:4200` in your browser.
+### Run Frontend (`http://localhost:4200`)
+```powershell
+npm.cmd --prefix Frontend\todo-angular install
+npm.cmd --prefix Frontend\todo-angular start
+```
 
-## API Endpoints
+Open **http://localhost:4200** in your browser.
 
+### API Endpoints
 | Method | Endpoint | Description |
 | --- | --- | --- |
 | `GET` | `/api/health` | Health check |
